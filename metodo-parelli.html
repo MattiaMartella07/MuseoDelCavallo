@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Metodo Parelli | Museo del Cavallo</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext x='50%25' y='50%25' font-size='80' text-anchor='middle' dy='.35em'%3E🐴%3C/text%3E%3C/svg%3E">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #faf6ef;
+            color: #2c2418;
+            line-height: 1.6;
+        }
+
+        .site-header {
+            background: linear-gradient(135deg, #2a3b2c 0%, #1f2e1d 100%);
+            color: #fef3e2;
+            padding: 1.2rem 0;
+            border-bottom: 4px solid #d4a373;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .logo h1 {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 1.3rem;
+            letter-spacing: -0.3px;
+        }
+
+        .logo h1 i {
+            color: #d4a373;
+            margin-right: 8px;
+        }
+
+        .logo p {
+            font-size: 0.7rem;
+            opacity: 0.85;
+            margin-top: 4px;
+            letter-spacing: 0.5px;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .nav-menu a {
+            color: #fef0df;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: 0.2s;
+            padding: 0.5rem 1.2rem;
+            border-radius: 40px;
+        }
+
+        .nav-menu a i {
+            margin-right: 8px;
+        }
+
+        .nav-menu a:hover {
+            background: #d4a37340;
+            color: #fff3e0;
+            transform: translateY(-2px);
+        }
+
+        .hero-page {
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('img7metodo.webp');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: white;
+            padding: 5rem 0;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero-page::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('https://www.transparenttextures.com/patterns/wood-pattern.png');
+            opacity: 0.08;
+            pointer-events: none;
+        }
+
+        .hero-page h2 {
+            font-size: 3rem;
+            font-family: 'Playfair Display', Georgia, serif;
+            margin-bottom: 1rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .hero-page p {
+            font-size: 1.2rem;
+            opacity: 0.92;
+            max-width: 650px;
+            margin: 0 auto;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        section {
+            padding: 4rem 0;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 2.2rem;
+            font-weight: 600;
+            color: #4c3522;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 3px;
+            background: #d4a373;
+            margin-top: 12px;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 1rem;
+        }
+
+        .card {
+            background: white;
+            border-radius: 28px;
+            padding: 1.8rem;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.05);
+            border: 1px solid #f0e2d4;
+            transition: all 0.35s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            border-color: #d4a373;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+        }
+
+        .card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.8rem;
+            color: #6b4a2c;
+            font-family: 'Playfair Display', Georgia, serif;
+        }
+
+        .badge {
+            background: #e9dccc;
+            padding: 4px 12px;
+            border-radius: 50px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 1rem;
+            color: #6a4a2a;
+            letter-spacing: 0.5px;
+        }
+
+        .livelli-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 24px;
+            overflow: hidden;
+            margin: 1.5rem 0;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .livelli-table th, .livelli-table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #f0e2d4;
+        }
+
+        .livelli-table th {
+            background: #f3e9df;
+            font-weight: 600;
+            color: #3f2c1c;
+        }
+
+        .livelli-table tr:hover {
+            background: #fef8f0;
+        }
+
+        .info-panel {
+            background: #fef6ed;
+            border-radius: 32px;
+            padding: 2.5rem;
+            margin: 1.5rem 0;
+            border-left: 6px solid #d4a373;
+        }
+
+        .info-panel p {
+            font-size: 1.05rem;
+        }
+
+        /* Sezione Grandes Écuries - layout a due colonne */
+        .chantilly-section {
+            background: white;
+            border-radius: 32px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            border: 1px solid #f0e2d4;
+            overflow: hidden;
+            margin-top: 2rem;
+        }
+
+        .chantilly-two-columns {
+            display: flex;
+            flex-wrap: wrap;
+        }
+
+        .chantilly-text {
+            flex: 2;
+            padding: 2rem;
+        }
+
+        .chantilly-text h3 {
+            font-size: 1.8rem;
+            font-family: 'Playfair Display', Georgia, serif;
+            color: #6b4a2c;
+            margin-bottom: 1rem;
+        }
+
+        .chantilly-text p {
+            margin-bottom: 1rem;
+            font-size: 1rem;
+        }
+
+        .chantilly-quote {
+            background: #fef6ed;
+            padding: 1.2rem;
+            border-radius: 20px;
+            margin: 1.5rem 0;
+            border-left: 4px solid #d4a373;
+            font-style: italic;
+        }
+
+        .chantilly-image {
+            flex: 1;
+            background: #e9dccc;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+            min-height: 400px;
+        }
+
+        .chantilly-image img {
+            width: 100%;
+            border-radius: 24px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            object-fit: cover;
+            max-height: 350px;
+        }
+
+        .image-placeholder {
+            text-align: center;
+            color: #6a4a2a;
+            padding: 2rem;
+        }
+
+        .image-placeholder i {
+            font-size: 4rem;
+            color: #d4a373;
+            margin-bottom: 1rem;
+            display: inline-block;
+        }
+
+        .image-caption {
+            margin-top: 0.8rem;
+            font-size: 0.8rem;
+            color: #6a4a2a;
+            text-align: center;
+            font-style: italic;
+        }
+
+        footer {
+            background: #2c241e;
+            color: #cbbcaa;
+            padding: 1.8rem 0;
+            text-align: center;
+            margin-top: 2rem;
+            font-size: 0.85rem;
+        }
+
+        .footer-quote {
+            max-width: 600px;
+            margin: 0 auto;
+            font-style: italic;
+            font-size: 0.9rem;
+        }
+
+        .footer-quote i {
+            color: #d4a373;
+            margin: 0 6px;
+        }
+
+        .btn-back {
+            display: inline-block;
+            margin-top: 1rem;
+            color: #d4a373;
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.2s;
+        }
+
+        .btn-back:hover {
+            color: #c4925a;
+            transform: translateX(-3px);
+        }
+
+        @media (max-width: 780px) {
+            .header-container {
+                flex-direction: column;
+                text-align: center;
+            }
+            .hero-page h2 {
+                font-size: 2rem;
+            }
+            .section-title {
+                font-size: 1.8rem;
+            }
+            .livelli-table th, .livelli-table td {
+                font-size: 0.8rem;
+                padding: 0.7rem;
+            }
+            .chantilly-two-columns {
+                flex-direction: column;
+            }
+            .chantilly-image {
+                order: -1;
+                min-height: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header class="site-header">
+    <div class="header-container">
+        <div class="logo">
+            <h1><i class="fas fa-horse-head"></i> Museo del Cavallo</h1>
+            <p>sapienza antica · metodi evoluti</p>
+        </div>
+        <div class="nav-menu">
+            <a href="index.html"><i class="fas fa-home"></i> Home</a>      
+            <a href="metodo-parelli.html"><i class="fas fa-chart-line"></i> Metodo Parelli</a>
+            <a href="storia-cavallo.html"><i class="fas fa-landmark"></i> Storia</a>
+            <a href="dove-siamo.html"><i class="fas fa-map-marker-alt"></i> Dove siamo</a>
+            <a href="lingua.html"><i class="fas fa-language"></i> Lingua</a>
+        </div>
+    </div>
+</header>
+
+<div class="hero-page">
+    <div class="container">
+        <h2>Metodo Parelli</h2>
+        <p>I 4 livelli di armonia naturale | Dai fondamenti alla libertà assoluta</p>
+    </div>
+</div>
+
+<main>
+    <div class="container">
+        <section>
+            <h2 class="section-title"><i class="fas fa-crown"></i> La rivoluzione Parelli</h2>
+            <div class="info-panel">
+                <p style="font-size: 1.15rem; font-style: italic; font-weight: 500;">"Invece di addestrare il cavallo, impara a parlare la sua lingua."</p>
+                <p style="margin-top: 1.2rem;">Ideato da <strong>Pat e Linda Parelli</strong>, questo metodo ha trasformato l'equitazione mondiale. Invece di "addestrare il cavallo", si insegna all'umano a comunicare nel linguaggio naturale del cavallo. Il percorso è suddiviso in <strong>4 livelli progressivi</strong> (più il livello Liberty), ognuno con obiettivi specifici sia a terra che in sella.</p>
+                <p style="margin-top: 1rem;">I principi fondamentali del metodo sono: <strong>Relazione, Atteggiamento, Comunicazione, Sicurezza, Divertimento</strong>. Ogni livello prepara al successivo, costruendo una solida base di fiducia.</p>
+            </div>
+        </section>
+
+       <section>
+    <h2 class="section-title"><i class="fas fa-chart-simple"></i> Tabella dei livelli Parelli</h2>
+    <table class="livelli-table">
+        <thead>
+            <tr>
+                <th>Livello</th>
+                <th>Competenze a terra</th>
+                <th>Competenze in sella</th>
+                <th>Obiettivo</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Livello 1</strong><br>Partnership</td>
+                <td>Gioco della fiducia, avvicinamento, zona di pressione, conduzione</td>
+                <td>Monta e smonta sicura, camminata, fermate morbide</td>
+                <td>Creare connessione e rispetto nella zona personale</td>
+            </tr>
+            <tr>
+                <td><strong>Livello 2</strong><br>Armonia</td>
+                <td>Giochi di precisione (Yo-Yo, Cerchio, Sideways)</td>
+                <td>Traslazioni laterali, transizioni fluide, controllo delle anche e spalle</td>
+                <td>Comunicazione sottile a terra e prima monta consapevole</td>
+            </tr>
+            <tr>
+                <td><strong>Livello 3</strong><br>Reattività</td>
+                <td>Lavoro a distanza, giochi con ostacoli, raccolta naturale</td>
+                <td>Più figure, controllo delle energie, cedevolezza</td>
+                <td>Indipendenza del cavallo e reattività leggera</td>
+            </tr>
+            <tr>
+                <td><strong>Livello 4</strong><br>Finezza</td>
+                <td>Esercizi senza corda (liberty base), movimenti laterali complessi</td>
+                <td>Raccolta, salti leggeri, perfetta orchestra degli aiuti</td>
+                <td>Connessione totale di intenzione</td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+        <section>
+            <h2 class="section-title"><i class="fas fa-puzzle-piece"></i> I 7 Giochi Parelli</h2>
+            <p>I 7 giochi sono la base pratica del metodo. Ogni gioco sviluppa un aspetto specifico della comunicazione e della fiducia.</p>
+            <div class="cards-grid">
+                <div class="card"><h3>1. Gioco Amichevole</h3><p>Il cavallo impara a non aver paura degli oggetti (sacchetti, teli, bandiere) e a fidarsi del contatto umano.</p></div>
+                <div class="card"><h3>2. Porcupine</h3><p>Pressione costante per spostare il corpo del cavallo. Il cavallo si allontana dalla pressione.</p></div>
+                <div class="card"><h3>3. Driving</h3><p>Pressione ritmica per dirigere il cavallo senza toccarlo, usando un bastone o la corda.</p></div>
+                <div class="card"><h3>4. Yo-Yo</h3><p>Il cavallo si allontana e torna indietro su comando, mantenendo la direzione frontale.</p></div>
+                <div class="card"><h3>5. Cerchio</h3><p>Il cavallo gira intorno all'umano mantenendo direzione, velocità e distanza.</p></div>
+                <div class="card"><h3>6. Sideways</h3><p>Movimento laterale, fondamentale per la flessibilità e l'apertura dei cancelli.</p></div>
+                <div class="card"><h3>7. Squeeze</h3><p>Il cavallo supera spazi stretti e oggetti "spaventosi" (teli, tronchi, acqua).</p></div>
+            </div>
+        </section>
+
+
+        <!-- ============================================ -->
+        <!-- NUOVA SEZIONE: LE GRANDES ÉCURIES DI CHANTILLY -->
+        <!-- ============================================ -->
+        <section>
+            <div class="chantilly-section">
+                <div class="chantilly-two-columns">
+                    <!-- Colonna sinistra: TESTO -->
+                    <div class="chantilly-text">
+                        <h3><i class="fas fa-crown"></i> Le Grandes Écuries del Castello di Chantilly</h3>
+                        
+                        <p>Le Grandes Écuries del Castello di Chantilly, costruite tra il 1719 e il 1740, sono considerate tra le più belle e maestose d'Europa, concepite come una vera "reggia per cavalli". Volute da <strong>Louis-Henri de Bourbon, VII Principe di Condé</strong>, furono progettate dall'architetto Jean Aubert. La leggenda narra che il principe, convinto di reincarnarsi in un cavallo, volle scuderie di estrema magnificenza.</p>
+                        
+                        <p>Nelle nostre scuderie non offriamo semplicemente lezioni di equitazione, ma un'esperienza profonda e unica: grazie alla presenza di <strong>istruttori certificati Parelli</strong>, ogni visitatore ha l'opportunità di avvicinarsi al cavallo in modo autentico, imparando a comprenderne i segnali, le emozioni e quasi a "leggerne la mente". Si tratta di un percorso fatto di ascolto, sensibilità e connessione, pensato sia per chi si avvicina per la prima volta a questo mondo sia per chi desidera approfondire il proprio rapporto con questi straordinari animali.</p>
+                        
+                        <div class="chantilly-quote">
+                            <i class="fas fa-quote-left" style="color: #d4a373; margin-right: 8px;"></i> 
+                            Le lezioni sono facilmente prenotabili insieme al biglietto di ingresso del museo, permettendo così di integrare la visita culturale con un'esperienza pratica e coinvolgente, capace di lasciare un ricordo duraturo e significativo.
+                            <i class="fas fa-quote-right" style="color: #d4a373; margin-left: 8px;"></i>
+                        </div>
+                    </div>
+
+                    <!-- Colonna destra: SPAZIO PER L'IMMAGINE -->
+                    <div class="chantilly-image">
+                        <!-- ============================================ -->
+                        <!-- INSERISCI QUI LA TUA IMMAGINE -->
+                        <!-- ============================================ -->
+                        <!-- 
+                            ISTRUZIONI:
+                            1. Sostituisci "tua-immagine-chantilly.jpg" con il nome del tuo file
+                            2. Assicurati che l'immagine sia nella stessa cartella
+                            3. Modifica il testo "alt" se necessario
+                            
+                            Esempio:
+                            <img src="chantilly.jpg" alt="Grandes Écuries di Chantilly">
+                            <div class="image-caption"><i class="fas fa-camera"></i> Le Grandes Écuries del Castello di Chantilly</div>
+                        -->
+                        
+                        <!-- Placeholder temporaneo (RIMUOVI questo blocco quando inserisci l'immagine) -->
+                         <img src="imgscuderie.jpeg">
+                        
+                        <!-- ============================================ -->
+                        <!-- FINE AREA IMMAGINE -->
+                        <!-- ============================================ -->
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- ============================================ -->
+        <!-- FINE SEZIONE CHANTILLY -->
+        <!-- ============================================ -->
+         
+        <section>
+            <div class="info-panel" style="text-align: center; background: #2a3b2c; color: white; border-left: none;">
+                <i class="fas fa-hourglass-half" style="font-size: 2rem; color: #d4a373; margin-bottom: 1rem; display: inline-block;"></i>
+                <p style="font-size: 1.15rem; max-width: 750px; margin: 0 auto;">Il metodo Parelli non è una gara. Ogni cavallo e ogni umano progrediscono al proprio ritmo. L'obiettivo non è "arrivare al livello 4", ma godere del viaggio e costruire una relazione sempre più profonda con il proprio cavallo.</p>
+                <p style="margin-top: 1rem;">Il livello successivo, il <strong>Liberty (libertà assoluta)</strong>, rappresenta la completa armonia: il cavallo segue l'umano senza alcun contatto fisico, in totale fiducia.</p>
+            </div>
+        </section>
+    </div>
+</main>
+
+<footer>
+    <div class="container">
+        <div class="footer-quote">
+            <i class="fas fa-horse"></i> "Non addestrare il cavallo, impara a parlare la sua lingua" <i class="fas fa-horse"></i>
+        </div>
+        <p style="margin-top: 1rem;"><a href="index.html" class="btn-back"><i class="fas fa-arrow-left"></i> Torna alla Home</a></p>
+    </div>
+</footer>
+
+</body>
+</html>

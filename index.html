@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home | Museo del Cavallo</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext x='50%25' y='50%25' font-size='80' text-anchor='middle' dy='.35em'%3E🐴%3C/text%3E%3C/svg%3E">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #faf6ef;
+            color: #2c2418;
+            line-height: 1.6;
+        }
+
+        .site-header {
+            background: linear-gradient(135deg, #2a3b2c 0%, #1f2e1d 100%);
+            color: #fef3e2;
+            padding: 1.2rem 0;
+            border-bottom: 4px solid #d4a373;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .logo h1 {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 1.3rem;
+            letter-spacing: -0.3px;
+        }
+
+        .logo h1 i {
+            color: #d4a373;
+            margin-right: 8px;
+        }
+
+        .logo p {
+            font-size: 0.7rem;
+            opacity: 0.85;
+            margin-top: 4px;
+            letter-spacing: 0.5px;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .nav-menu a {
+            color: #fef0df;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: 0.2s;
+            padding: 0.5rem 1.2rem;
+            border-radius: 40px;
+        }
+
+        .nav-menu a i {
+            margin-right: 8px;
+        }
+
+        .nav-menu a:hover {
+            background: #d4a37340;
+            color: #fff3e0;
+            transform: translateY(-2px);
+        }
+
+        .hero-page {
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('img5home.avif');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: white;
+            padding: 5rem 0;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero-page::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('https://www.transparenttextures.com/patterns/wood-pattern.png');
+            opacity: 0.08;
+            pointer-events: none;
+        }
+
+        .hero-page h2 {
+            font-size: 3rem;
+            font-family: 'Playfair Display', Georgia, serif;
+            margin-bottom: 1rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .hero-page p {
+            font-size: 1.2rem;
+            opacity: 0.92;
+            max-width: 650px;
+            margin: 0 auto;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        section {
+            padding: 4rem 0;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 2.2rem;
+            font-weight: 600;
+            color: #4c3522;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 3px;
+            background: #d4a373;
+            margin-top: 12px;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 1rem;
+        }
+
+        .card {
+            background: white;
+            border-radius: 28px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.08);
+            transition: all 0.35s ease;
+            border: 1px solid #f0e2d4;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 45px rgba(0,0,0,0.12);
+        }
+
+        .card-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .card:hover .card-img {
+            transform: scale(1.02);
+        }
+
+        .card-content {
+            padding: 1.5rem;
+        }
+
+        .card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.75rem;
+            color: #6b4a2c;
+            font-family: 'Playfair Display', Georgia, serif;
+        }
+
+        .badge {
+            background: #e9dccc;
+            padding: 4px 12px;
+            border-radius: 50px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 0.8rem;
+            color: #6a4a2a;
+            letter-spacing: 0.5px;
+        }
+
+        .info-panel {
+            background: #fef6ed;
+            border-radius: 32px;
+            padding: 2.5rem;
+            margin: 1.5rem 0;
+            border-left: 6px solid #d4a373;
+        }
+
+        .info-panel p {
+            font-size: 1.05rem;
+        }
+
+        .btn-outline {
+            border: 1.5px solid #d4a373;
+            background: transparent;
+            padding: 0.6rem 1.5rem;
+            border-radius: 60px;
+            display: inline-block;
+            margin-top: 1rem;
+            text-decoration: none;
+            color: #6b4a2c;
+            font-weight: 600;
+            transition: 0.25s;
+            font-size: 0.85rem;
+        }
+
+        .btn-outline:hover {
+            background: #d4a373;
+            color: white;
+            transform: translateX(4px);
+        }
+
+        footer {
+            background: #2c241e;
+            color: #cbbcaa;
+            padding: 1.8rem 0;
+            text-align: center;
+            margin-top: 2rem;
+            font-size: 0.85rem;
+        }
+
+        .footer-quote {
+            max-width: 600px;
+            margin: 0 auto;
+            font-style: italic;
+            font-size: 0.9rem;
+        }
+
+        .footer-quote i {
+            color: #d4a373;
+            margin: 0 6px;
+        }
+
+        @media (max-width: 780px) {
+            .header-container {
+                flex-direction: column;
+                text-align: center;
+            }
+            .hero-page h2 {
+                font-size: 2rem;
+            }
+            .section-title {
+                font-size: 1.8rem;
+            }
+            .cards-grid {
+                gap: 1.2rem;
+            }
+            .card-img {
+                height: 160px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header class="site-header">
+    <div class="header-container">
+        <div class="logo">
+            <h1><i class="fas fa-horse-head"></i> Museo del Cavallo</h1>
+            <p>sapienza antica · metodi evoluti</p>
+        </div>
+        <div class="nav-menu">
+            <a href="index.html"><i class="fas fa-home"></i> Home</a>
+            <a href="metodo-parelli.html"><i class="fas fa-chart-line"></i> Metodo Parelli</a>
+            <a href="storia-cavallo.html"><i class="fas fa-landmark"></i> Storia</a>
+            <a href="dove-siamo.html"><i class="fas fa-map-marker-alt"></i> Dove siamo</a>
+            <a href="lingua.html"><i class="fas fa-language"></i> Lingua</a>
+        </div>
+    </div>
+</header>
+
+<div class="hero-page">
+    <div class="container">
+        <h2>L'arte di comunicare con il cavallo</h2>
+        <p>Un viaggio nei metodi di addestramento etico: dal rispetto alla libertà</p>
+    </div>
+</div>
+
+<main>
+    <div class="container">
+        <section>
+            <h2 class="section-title"><i class="fas fa-compass"></i> La nostra missione</h2>
+            <div class="info-panel">
+                <p style="font-size: 1.15rem; font-style: italic; font-weight: 500;">"Diffondere una cultura equestre basata sul rispetto, la comunicazione consapevole e l'addestramento etico."</p>
+                <p style="margin-top: 1.2rem;">Il Museo Virtuale della Cultura Equestre è uno spazio dedicato alla conoscenza del cavallo e dei metodi che permettono una relazione autentica e profonda tra uomo e animale. Qui esploreremo i principi dell'addestramento naturale e il celebre Metodo Parelli, che ha rivoluzionato il mondo equestre.</p>
+            </div>
+        </section>
+
+        <section>
+            <h2 class="section-title"><i class="fas fa-star-of-life"></i> Le Nostre Sezioni</h2>
+            <div class="cards-grid">
+                
+
+                <!-- Card 2: Metodo Parelli -->
+                <div class="card">
+                    <img src="img2.jpg" alt="Uomo e cavallo che comunicano" class="card-img">
+                    <div class="card-content">
+                        <div class="badge"><i class="fas fa-chart-line"></i> Metodo</div>
+                        <h3>Metodo Parelli</h3>
+                        <p>Dalla partnership alla libertà: i 4 livelli e i 7 giochi del metodo che ha rivoluzionato l'approccio al cavallo in tutto il mondo.</p>
+                        <a href="metodo-parelli.html" class="btn-outline">Esplora i livelli →</a>
+                    </div>
+                </div>
+
+                <!-- Card 3: Storia del cavallo (NUOVA) -->
+                <div class="card">
+                    <img src="storiaimg.webp" alt="Cavallo nella preistoria" class="card-img">
+                    <div class="card-content">
+                        <div class="badge"><i class="fas fa-landmark"></i> Storia</div>
+                        <h3>Storia del cavallo</h3>
+                        <p>Le opere più importanti dalla preistoria fino ad oggi.</p>
+                        <a href="storia-cavallo.html" class="btn-outline">Esplora la storia →</a>
+                    </div>
+                </div>
+
+                <!-- Card 4: Dove siamo -->
+                <div class="card">
+                    <img src="img3.webp" alt="Castello di Chantilly" class="card-img">
+                    <div class="card-content">
+                        <div class="badge"><i class="fas fa-map-marker-alt"></i> Sede</div>
+                        <h3>Dove siamo</h3>
+                        <p>Il Museo Vivente del Cavallo si trova a Chantilly, Francia. Scopri come raggiungerci, gli orari e tutti i dettagli per la tua visita.</p>
+                        <a href="dove-siamo.html" class="btn-outline">Scopri la sede →</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <div class="info-panel" style="text-align: center; background: #2a3b2c; color: white; border-left: none;">
+                <i class="fas fa-quote-left" style="font-size: 2.2rem; color: #d4a373; margin-bottom: 1rem; display: inline-block;"></i>
+                <p style="font-size: 1.35rem; font-style: italic; max-width: 750px; margin: 0 auto; font-family: 'Playfair Display', Georgia, serif;">"Il cavallo non ha bisogno di essere dominato, ma compreso. La vera forza nasce dalla connessione, non dalla coercizione."</p>
+                <p style="margin-top: 1.2rem; opacity: 0.85;">— Pat Parelli, fondatore del Natural Horsemanship</p>
+            </div>
+        </section>
+    </div>
+</main>
+
+<footer>
+    <div class="container">
+        <div class="footer-quote">
+            <i class="fas fa-horse"></i> "Il cavallo è lo specchio dell'anima dell'uomo" <i class="fas fa-horse"></i>
+        </div>
+    </div>
+</footer>
+
+</body>
+</html>

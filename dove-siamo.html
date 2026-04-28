@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dove siamo | Museo della Cultura Equestre</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext x='50%25' y='50%25' font-size='80' text-anchor='middle' dy='.35em'%3E🐴%3C/text%3E%3C/svg%3E">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #faf6ef;
+            color: #2c2418;
+            line-height: 1.6;
+        }
+
+        .site-header {
+            background: linear-gradient(135deg, #2a3b2c 0%, #1f2e1d 100%);
+            color: #fef3e2;
+            padding: 1.2rem 0;
+            border-bottom: 4px solid #d4a373;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .logo h1 {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 1.3rem;
+            letter-spacing: -0.3px;
+        }
+
+        .logo h1 i {
+            color: #d4a373;
+            margin-right: 8px;
+        }
+
+        .logo p {
+            font-size: 0.7rem;
+            opacity: 0.85;
+            margin-top: 4px;
+            letter-spacing: 0.5px;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .nav-menu a {
+            color: #fef0df;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: 0.2s;
+            padding: 0.5rem 1.2rem;
+            border-radius: 40px;
+        }
+
+        .nav-menu a i {
+            margin-right: 8px;
+        }
+
+        .nav-menu a:hover {
+            background: #d4a37340;
+            color: #fff3e0;
+            transform: translateY(-2px);
+        }
+
+         .hero-page {
+            background: linear-gradient(107deg, #4a3727 0%, #2f241b 100%);
+            color: white;
+            padding: 5rem 0;
+            text-align: center;
+            position: relative;
+        }
+
+        /* MODIFICA: sfondo con immagine personalizzata */
+        /* Per usare la tua immagine, decommenta la riga sotto e commenta il gradient sopra */
+        
+        .hero-page {
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('img8dove.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: white;
+            padding: 5rem 0;
+            text-align: center;
+            position: relative;
+        }
+    
+
+        .hero-page::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('https://www.transparenttextures.com/patterns/wood-pattern.png');
+            opacity: 0.08;
+            pointer-events: none;
+        }
+
+        .hero-page h2 {
+            font-size: 3rem;
+            font-family: 'Playfair Display', Georgia, serif;
+            margin-bottom: 1rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .hero-page p {
+            font-size: 1.2rem;
+            opacity: 0.92;
+            max-width: 650px;
+            margin: 0 auto;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        section {
+            padding: 4rem 0;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 2.2rem;
+            font-weight: 600;
+            color: #4c3522;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 3px;
+            background: #d4a373;
+            margin-top: 12px;
+        }
+
+        .info-panel {
+            background: #fef6ed;
+            border-radius: 32px;
+            padding: 2.5rem;
+            margin: 1.5rem 0;
+            border-left: 6px solid #d4a373;
+        }
+
+        .map-card {
+            background: white;
+            border-radius: 28px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.08);
+            border: 1px solid #f0e2d4;
+            transition: all 0.35s ease;
+        }
+
+        .map-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        .map-container {
+            width: 100%;
+            height: 450px;
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .map-content {
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .map-content h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.75rem;
+            color: #6b4a2c;
+            font-family: 'Playfair Display', Georgia, serif;
+        }
+
+        .map-content p {
+            color: #6a4a2a;
+            margin: 0.5rem 0;
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin-top: 1rem;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: #e9dccc;
+            padding: 0.5rem 1.2rem;
+            border-radius: 60px;
+            font-size: 0.9rem;
+        }
+
+        .info-item i {
+            color: #d4a373;
+        }
+
+        .btn-back {
+            display: inline-block;
+            margin-top: 1.5rem;
+            color: #d4a373;
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.2s;
+        }
+
+        .btn-back:hover {
+            color: #c4925a;
+            transform: translateX(-3px);
+        }
+
+        footer {
+            background: #2c241e;
+            color: #cbbcaa;
+            padding: 1.8rem 0;
+            text-align: center;
+            margin-top: 2rem;
+            font-size: 0.85rem;
+        }
+
+        .footer-quote {
+            max-width: 600px;
+            margin: 0 auto;
+            font-style: italic;
+            font-size: 0.9rem;
+        }
+
+        .footer-quote i {
+            color: #d4a373;
+            margin: 0 6px;
+        }
+
+        @media (max-width: 780px) {
+            .header-container {
+                flex-direction: column;
+                text-align: center;
+            }
+            .hero-page h2 {
+                font-size: 2rem;
+            }
+            .section-title {
+                font-size: 1.8rem;
+            }
+            .map-container {
+                height: 300px;
+            }
+            .info-row {
+                gap: 1rem;
+            }
+            .info-item {
+                font-size: 0.75rem;
+                padding: 0.4rem 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header class="site-header">
+    <div class="header-container">
+        <div class="logo">
+            <h1><i class="fas fa-horse-head"></i>  Museo del Cavallo</h1>
+            <p>sapienza antica · metodi evoluti</p>
+        </div>
+        <div class="nav-menu">
+            <a href="index.html"><i class="fas fa-home"></i> Home</a>
+            <a href="metodo-parelli.html"><i class="fas fa-chart-line"></i> Metodo Parelli</a>
+            <a href="storia-cavallo.html"><i class="fas fa-landmark"></i> Storia</a>
+            <a href="dove-siamo.html"><i class="fas fa-map-marker-alt"></i> Dove siamo</a>
+             <a href="lingua.html"><i class="fas fa-language"></i> Lingua</a>
+        </div>
+    </div>
+</header>
+
+<div class="hero-page">
+    <div class="container">
+        <h2>Dove siamo</h2>
+        <p>Il Museo Vivente del Cavallo a Chantilly, Francia</p>
+    </div>
+</div>
+
+<main>
+    <div class="container">
+        <section>
+            <div class="map-card">
+                <div class="map-container">
+                    <iframe 
+                        src="https://www.openstreetmap.org/export/embed.html?bbox=2.430%2C49.170%2C2.500%2C49.210&layer=mapnik&marker=49.190%2C2.466" 
+                        allowfullscreen>
+                    </iframe>
+                </div>
+                <div class="map-content">
+                    <h3><i class="fas fa-horse"></i> Museo Vivente del Cavallo</h3>
+                    <p><i class="fas fa-location-dot"></i> Chantilly, Hauts-de-France, Francia</p>
+                    <div class="info-row">
+                        <div class="info-item"><i class="fas fa-train"></i> Treno: Gare de Chantilly - Gouvieux</div>
+                        <div class="info-item"><i class="fas fa-car"></i> Auto: A1, uscita Chantilly</div>
+                        <div class="info-item"><i class="fas fa-bus"></i> Navetta dal centro città</div>
+                    </div>
+                    <p style="margin-top: 1.5rem;"><i class="far fa-clock"></i> Aperto: Martedì - Domenica | 10:00 - 18:00</p>
+                    <a href="index.html" class="btn-back"><i class="fas fa-arrow-left"></i> Torna alla Home</a>
+                </div>
+            </div>
+        </section>
+    </div>
+</main>
+
+<footer>
+    <div class="container">
+        <div class="footer-quote">
+            <i class="fas fa-horse"></i> "Il cavallo è lo specchio dell'anima dell'uomo" <i class="fas fa-horse"></i>
+        </div>
+    </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Storia del cavallo | Museo del Cavallo</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext x='50%25' y='50%25' font-size='80' text-anchor='middle' dy='.35em'%3E🐴%3C/text%3E%3C/svg%3E">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #faf6ef;
+            color: #2c2418;
+            line-height: 1.6;
+        }
+
+        .site-header {
+            background: linear-gradient(135deg, #2a3b2c 0%, #1f2e1d 100%);
+            color: #fef3e2;
+            padding: 1.2rem 0;
+            border-bottom: 4px solid #d4a373;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .logo h1 {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 1.3rem;
+            letter-spacing: -0.3px;
+        }
+
+        .logo h1 i {
+            color: #d4a373;
+            margin-right: 8px;
+        }
+
+        .logo p {
+            font-size: 0.7rem;
+            opacity: 0.85;
+            margin-top: 4px;
+            letter-spacing: 0.5px;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .nav-menu a {
+            color: #fef0df;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: 0.2s;
+            padding: 0.5rem 1.2rem;
+            border-radius: 40px;
+        }
+
+        .nav-menu a i {
+            margin-right: 8px;
+        }
+
+        .nav-menu a:hover {
+            background: #d4a37340;
+            color: #fff3e0;
+            transform: translateY(-2px);
+        }
+
+        .hero-page {
+            background: linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.55)), url('https://images.pexels.com/photos/235734/pexels-photo-235734.jpeg?w=1600&h=500&fit=crop');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 4rem 0;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero-page::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('https://www.transparenttextures.com/patterns/wood-pattern.png');
+            opacity: 0.08;
+            pointer-events: none;
+        }
+
+        .hero-page h2 {
+            font-size: 2.8rem;
+            font-family: 'Playfair Display', Georgia, serif;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .hero-page p {
+            font-size: 1.1rem;
+            opacity: 0.92;
+            max-width: 650px;
+            margin: 0 auto;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        section {
+            padding: 3rem 0;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 2rem;
+            font-weight: 600;
+            color: #4c3522;
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 70px;
+            height: 3px;
+            background: #d4a373;
+            margin-top: 10px;
+        }
+
+        /* ============================================ */
+        /* IMMAGINE GRANDE DELL'OPERA - AREA COMMENTATA */
+        /* ============================================ */
+        /* 
+        INSTRUZIONI PER INSERIRE L'IMMAGINE GRANDE:
+        
+        1. Salva la tua immagine nella stessa cartella di questa pagina
+        2. Rinominala come "marco-aurelio.jpg" (o modifica il nome qui sotto)
+        3. Decommenta il codice rimuovendo i simboli /* e *\ 
+        
+        Ecco il codice da decommentare:
+        
+        .hero-image {
+            width: 100%;
+            max-height: 550px;
+            object-fit: cover;
+            border-radius: 28px;
+            margin-bottom: 2rem;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            border: 1px solid #f0e2d4;
+        }
+        
+        Poi nel <main> aggiungi:
+        <img src="marco-aurelio.jpg" alt="Statua equestre di Marco Aurelio" class="hero-image">
+        */
+        /* ============================================ */
+
+        /* Scheda dell'opera principale con layout a due colonne */
+        .hero-image {
+            width: 100%;
+            max-height: 550px;
+            object-fit: cover;
+            border-radius: 28px;
+            margin-bottom: 2rem;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            border: 1px solid #f0e2d4;
+        }
+        
+        .opera-card {
+            background: white;
+            border-radius: 32px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            border: 1px solid #f0e2d4;
+            margin-bottom: 2rem;
+        }
+
+        /* Layout a due colonne per testo e immagine */
+        .opera-two-columns {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        .opera-text {
+            flex: 2;
+            min-width: 280px;
+        }
+
+        .opera-image-side {
+            flex: 1;
+            min-width: 220px;
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+
+        .opera-side-img {
+            width: 100%;
+            border-radius: 24px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            border: 1px solid #f0e2d4;
+        }
+
+        .image-caption {
+            font-size: 0.75rem;
+            color: #6a4a2a;
+            text-align: center;
+            font-style: italic;
+        }
+
+        .opera-details {
+            padding: 2rem;
+        }
+
+        .opera-details h3 {
+            font-size: 1.8rem;
+            font-family: 'Playfair Display', Georgia, serif;
+            color: #6b4a2c;
+            margin-bottom: 0.5rem;
+        }
+
+        .opera-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            margin: 1rem 0 1.5rem 0;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid #f0e2d4;
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+            color: #6a4a2a;
+        }
+
+        .meta-item i {
+            color: #d4a373;
+            width: 20px;
+        }
+
+        .opera-description p {
+            margin-bottom: 1rem;
+        }
+
+        /* Card decorative non selezionabili */
+        .cards-subtitle {
+            text-align: center;
+            margin-bottom: 1.5rem;
+            font-size: 1rem;
+            color: #6a4a2a;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 1rem;
+        }
+
+        .card-decorative {
+            background: white;
+            border-radius: 28px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            border: 1px solid #f0e2d4;
+            transition: all 0.3s ease;
+            cursor: default;
+        }
+
+        .card-decorative:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+        }
+
+        .card-img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+
+        .card-content {
+            padding: 1.5rem;
+        }
+
+        .card-content h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: #6b4a2c;
+            font-family: 'Playfair Display', Georgia, serif;
+        }
+
+        .card-content p {
+            font-size: 0.9rem;
+            color: #6a4a2a;
+            margin-bottom: 0.5rem;
+        }
+
+        .card-badge {
+            background: #e9dccc;
+            padding: 4px 12px;
+            border-radius: 50px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 0.8rem;
+            color: #6a4a2a;
+            letter-spacing: 0.5px;
+        }
+
+        .info-panel {
+            background: #fef6ed;
+            border-radius: 32px;
+            padding: 2rem;
+            margin-top: 2rem;
+            text-align: center;
+            border-left: 6px solid #d4a373;
+        }
+
+        .btn-back {
+            display: inline-block;
+            margin-top: 1.2rem;
+            color: #d4a373;
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.2s;
+        }
+
+        .btn-back:hover {
+            color: #c4925a;
+            transform: translateX(-3px);
+        }
+
+        footer {
+            background: #2c241e;
+            color: #cbbcaa;
+            padding: 1.8rem 0;
+            text-align: center;
+            margin-top: 2rem;
+            font-size: 0.85rem;
+        }
+
+        .footer-quote {
+            max-width: 600px;
+            margin: 0 auto;
+            font-style: italic;
+            font-size: 0.9rem;
+        }
+
+        .footer-quote i {
+            color: #d4a373;
+            margin: 0 6px;
+        }
+
+        @media (max-width: 780px) {
+            .header-container {
+                flex-direction: column;
+                text-align: center;
+            }
+            .hero-page h2 {
+                font-size: 2rem;
+            }
+            .section-title {
+                font-size: 1.6rem;
+            }
+            .opera-details h3 {
+                font-size: 1.4rem;
+            }
+            .opera-two-columns {
+                flex-direction: column;
+            }
+            .opera-image-side {
+                order: -1;
+                margin-bottom: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header class="site-header">
+    <div class="header-container">
+        <div class="logo">
+            <h1><i class="fas fa-horse-head"></i> Museo del Cavallo</h1>
+            <p>sapienza antica · metodi evoluti</p>
+        </div>
+        <div class="nav-menu">
+            <a href="index.html"><i class="fas fa-home"></i> Home</a>
+            <a href="metodo-parelli.html"><i class="fas fa-chart-line"></i> Metodo Parelli</a>
+            <a href="storia-cavallo.html"><i class="fas fa-landmark"></i> Storia</a>
+            <a href="dove-siamo.html"><i class="fas fa-map-marker-alt"></i> Dove siamo</a>
+            <a href="lingua.html"><i class="fas fa-language"></i> Lingua</a>
+        </div>
+    </div>
+</header>
+
+<div class="hero-page">
+    <div class="container">
+        <h2>Storia del cavallo nell'arte</h2>
+        <p>Capolavori equestri che hanno segnato l'arte e la cultura</p>
+    </div>
+</div>
+
+<main>
+    <div class="container">
+        <!-- ============================================ -->
+        <!-- QUI INSERISCI LA TUA IMMAGINE GRANDE -->
+        <!-- ============================================ -->
+        <!-- 
+            ISTRUZIONI:
+            1. Sostituisci "tua-immagine-grande.jpg" con il nome del tuo file
+            2. Assicurati che l'immagine sia nella stessa cartella
+            3. Modifica il testo "alt" se necessario
+            
+            Esempio con immagine locale:
+            <img src="statua-marco-aurelio.jpg" alt="Statua equestre di Marco Aurelio" style="width: 100%; border-radius: 28px; margin-bottom: 2rem; box-shadow: 0 15px 35px rgba(0,0,0,0.1);">
+            
+            Esempio con immagine online:
+            <img src="https://www.example.com/tua-immagine.jpg" alt="Statua equestre di Marco Aurelio" style="width: 100%; border-radius: 28px; margin-bottom: 2rem; box-shadow: 0 15px 35px rgba(0,0,0,0.1);">
+        -->
+        
+        <!-- INSERISCI QUI IL TAG IMMAGINE, ESEMPIO: -->
+        <!-- <img src="tua-immagine-grande.jpg" alt="Statua equestre di Marco Aurelio" style="width: 100%; border-radius: 28px; margin-bottom: 2rem; box-shadow: 0 15px 35px rgba(0,0,0,0.1);"> -->
+        
+        <!-- ============================================ -->
+        <!-- FINE AREA IMMAGINE GRANDE -->
+        <!-- ============================================ -->
+
+        <!-- Opera principale: Statua di Marco Aurelio con layout a due colonne -->
+        <section>
+            <div class="opera-card">
+                <div class="opera-details">
+                    <h3>Statua equestre di Marco Aurelio</h3>
+                    <div class="opera-two-columns">
+                        <!-- Colonna sinistra: testo descrittivo -->
+                        <div class="opera-text">
+                            <div class="opera-meta">
+                                <div class="meta-item"><i class="fas fa-user"></i> <strong>Autore:</strong> Autore ignoto (scultore romano)</div>
+                                <div class="meta-item"><i class="fas fa-calendar-alt"></i> <strong>Data:</strong> Circa 176–180 d.C.</div>
+                                <div class="meta-item"><i class="fas fa-palette"></i> <strong>Tecnica:</strong> Scultura a tutto tondo in bronzo dorato</div>
+                            </div>
+                            <div class="opera-description">
+                                <p><strong>Descrizione:</strong> La statua rappresenta l'imperatore Marco Aurelio a cavallo, raffigurato in posizione solenne con il braccio destro alzato, gesto interpretato come segno di comando o clemenza. Il cavallo è colto in movimento, con una zampa sollevata, mentre l'imperatore indossa abiti civili (tunica e mantello) invece dell'armatura, simbolo di pace e autorità morale. L'assenza di armi rafforza l'immagine di un sovrano giusto e pacificatore.</p>
+                                <p><strong>Contesto storico:</strong> L'opera appartiene all'epoca dell'Impero romano nel II secolo d.C. ed è probabilmente celebrativa delle vittorie di Marco Aurelio, in particolare contro le popolazioni germaniche. È l'unica grande statua equestre romana in bronzo giunta quasi integra fino a oggi, poiché nel Medioevo fu erroneamente identificata come raffigurazione dell'imperatore Costantino (considerato cristiano) e quindi non venne fusa come molte altre opere antiche.</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Colonna destra: SPAZIO PER LA FOTO DELL'OPERA -->
+                        <!-- ============================================ -->
+                        <!-- QUI INSERISCI LA FOTO DELLA STATUA DI MARCO AURELIO -->
+                        <!-- ============================================ -->
+                        <div class="opera-image-side">
+                            <!-- SOSTITUISCI "marco-aurelio-foto.jpg" con il nome del tuo file -->
+                            <img src="Marco.jpg" alt="Statua equestre di Marco Aurelio - particolare" class="opera-side-img">
+                            <div class="image-caption">
+                                <i class="fas fa-camera"></i> Statua equestre di Marco Aurelio<br>Musei Capitolini, Roma
+                            </div>
+                        </div>
+                        <!-- ============================================ -->
+                        <!-- FINE AREA FOTO DELL'OPERA -->
+                        <!-- ============================================ -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Altre opere equestri - Card decorative non selezionabili -->
+        <section>
+            <h2 class="section-title"><i class="fas fa-grip-horizontal"></i> Altre opere equestri celebri</h2>
+            
+            <div class="cards-grid">
+                
+                <!-- ============================================ -->
+                <!-- CARD 1 - MODIFICA IL TESTO QUI -->
+                <!-- ============================================ -->
+                <div class="card-decorative">
+                    <img src="card1.jpg" alt="Opera equestre 1" class="card-img">
+                    <div class="card-content">
+                        
+                        
+                        <p>I nostri antenati che 20.000 anni fa disegnavano nelle grotte il cavallo colpito da frecce, augurandosi di poterlo catturare durante la caccia essendo una preda ambita, non avrebbero mai immaginato che ruolo importante avrebbe avuto questo animale nella storia dell’uomo.  La prima evidenza storica dell’addomesticamento del cavallo si ha in Asia centrale verso il 3.000 a.C; nelle zone dell’Asia centrale e meridionale i cavalli Tarpan furono i primi ad essere addomesticati dagli allevatori di stirpe mongola, che diedero vita all’Impero mongolo proprio grazie alla forza e all’astuzia dell’esercito di guerrieri a cavallo.</p>
+                    </div>
+                </div>
+                <!-- ============================================ -->
+                <!-- FINE CARD 1 -->
+                <!-- ============================================ -->
+
+                <!-- ============================================ -->
+                <!-- CARD 2 - MODIFICA IL TESTO QUI -->
+                <!-- ============================================ -->
+                <div class="card-decorative">
+                    <img src="card2.jpg" alt="Opera equestre 2" class="card-img">
+                    <div class="card-content">
+                        
+                       
+                        <p>Dall’Asia, la domesticazione del cavallo si diffuse a macchia d’olio nel corso dei secoli, fino ad arrivare in Mesopotamia, Egitto, India, Grecia e nel resto d’Europa, circa 2000 anni più tardi. Dal 2000 a.C. circa iniziò quindi la vera espansione dei carri trainati. Intorno al 1500 a.C. l’uomo iniziò a montare a salire sulla groppa dei cavalli, anche se senza sella. Presto i cavalli diventarono il mezzo di trasporto più importante e gli eserciti li utilizzavano per gli spostamenti in guerra, anche se nel momento della battaglia utilizzavano ancora i carri. In battaglia, i carri furono molto utilizzati in tutte le civiltà fino al 300 a.C.</p>
+                    </div>
+                </div>
+                <!-- ============================================ -->
+                <!-- FINE CARD 2 -->
+                <!-- ============================================ -->
+
+                <!-- ============================================ -->
+                <!-- CARD 3 - MODIFICA IL TESTO QUI -->
+                <!-- ============================================ -->
+                <div class="card-decorative">
+                    <img src="card3.jpg" alt="Opera equestre 3" class="card-img">
+                    <div class="card-content">
+                       
+                        
+                        <p>Il Quattrocento vide la comparsa delle prime armi da fuoco; le armature dei combattenti diventarono più pesanti e i cavalli più grossi e robusti. Nel Cinquecento la polvere da sparo sostituì le armi bianche e i grandi eserciti di fanteria armati di moschetto presero il sopravvento sulla cavalleria. Nel Seicento nacque la baionetta, ma il cavallo rimase in prima linea nelle cariche “a briglia sciolta”; in questo periodo fiorirono le scuole di equitazione.</p>
+                    </div>
+                </div>
+                <!-- ============================================ -->
+                <!-- FINE CARD 3 -->
+                <!-- ============================================ -->
+
+            </div>
+        </section>
+
+        <section>
+            <div class="info-panel">
+                <i class="fas fa-book-open" style="font-size: 2rem; color: #d4a373; margin-bottom: 1rem; display: inline-block;"></i>
+                <p style="font-size: 1.1rem;">"La statua di Marco Aurelio è l'unica grande scultura equestre romana in bronzo sopravvissuta, testimone silenzioso di un impero e di un'arte senza tempo."</p>
+                <a href="index.html" class="btn-back"><i class="fas fa-arrow-left"></i> Torna alla Home</a>
+            </div>
+        </section>
+    </div>
+</main>
+
+<footer>
+    <div class="container">
+        <div class="footer-quote">
+            <i class="fas fa-horse"></i> "Il cavallo è lo specchio dell'anima dell'uomo" <i class="fas fa-horse"></i>
+        </div>
+    </div>
+</footer>
+
+</body>
+</html>
